@@ -48,7 +48,7 @@ for red in range(5):
         for pixel in numbers[broj][red]:
 
             if pixel == 1:
-                print("■", end="")
+                print("0", end="")
             else:
                 print(" ", end="")
 
