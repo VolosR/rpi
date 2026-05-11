@@ -1,3 +1,7 @@
+import os
+import time
+
+# 0–9 kao 5x3 "bitmap"
 numbers = [
 
     # 0
@@ -34,24 +38,95 @@ numbers = [
         [1,1,1],
         [0,0,1],
         [1,1,1]
-    ]
+    ],
+
+    # 4
+    [
+        [1,0,1],
+        [1,0,1],
+        [1,1,1],
+        [0,0,1],
+        [0,0,1]
+    ],
+
+    # 5
+    [
+        [1,1,1],
+        [1,0,0],
+        [1,1,1],
+        [0,0,1],
+        [1,1,1]
+    ],
+
+    # 6
+    [
+        [1,1,1],
+        [1,0,0],
+        [1,1,1],
+        [1,0,1],
+        [1,1,1]
+    ],
+
+    # 7
+    [
+        [1,1,1],
+        [0,0,1],
+        [0,1,0],
+        [1,0,0],
+        [1,0,0]
+    ],
+
+    # 8
+    [
+        [1,1,1],
+        [1,0,1],
+        [1,1,1],
+        [1,0,1],
+        [1,1,1]
+    ],
+
+    # 9
+    [
+        [1,1,1],
+        [1,0,1],
+        [1,1,1],
+        [0,0,1],
+        [1,1,1]
+    ],
 ]
 
-text = "2230"
+def clear():
+    os.system("clear")  # Raspberry Pi / Linux
 
-for red in range(5):
+def print_number(num_str):
 
-    for znak in text:
+    for row in range(5):
 
-        broj = int(znak)
+        for digit in num_str:
 
-        for pixel in numbers[broj][red]:
+            d = int(digit)
 
-            if pixel == 1:
-                print("0", end="")
-            else:
-                print(" ", end="")
+            for pixel in numbers[d][row]:
+                if pixel:
+                    print("0", end="")
+                else:
+                    print(" ", end="")
 
-        print("  ", end="")
+            print("  ", end="")
 
-    print()
+        print()
+
+
+counter = 0
+
+while counter <= 9999:
+
+    clear()
+
+    num_str = str(counter).zfill(4)
+
+    print_number(num_str)
+
+    time.sleep(1)
+
+    counter += 1
